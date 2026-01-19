@@ -1,0 +1,22 @@
+
+providers:
+  - id: python
+    config:
+      command: python validate_user.py {{input_file}}
+
+tests:
+  - description: Invalid input example
+    vars:
+      input_file: tests/input1.json
+    assert:
+      - type: equals
+        value:
+          is_valid: false
+
+  - description: Valid input example
+    vars:
+      input_file: tests/input2.json
+    assert:
+      - type: equals
+        value:
+          is_valid: true
